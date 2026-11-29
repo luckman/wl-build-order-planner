@@ -624,6 +624,10 @@ export default function App() {
                     <BuildOrderFiles faction={factionId} profile={gameProfile} plan={plan} opening={opening} onImport={applyImport} onSelectTemplate={applyTemplate} />
                 </nav>
             </header>
+            <aside className="legacy-banner" aria-label="Planner version">
+                <strong>Legacy economy</strong>
+                <a href="https://luckman.github.io/wl-build-order-planner/">Open current planner</a>
+            </aside>
             <Notification notice={draftNotice} onDismiss={dismissDraftNotice} />
             <Notification notice={actionNotice} onDismiss={dismissActionNotice} />
             <div className="build-order-update-error">

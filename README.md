@@ -1,10 +1,16 @@
-# War Legends Build Order Planner
+# War Legends Build Order Planner — Legacy economy
 
 Create and share build orders for the Light and Dark factions in War Legends. The planner runs in
 your browser, calculating action timings and showing your economy and production on an interactive
 timeline.
 
-[Open the live planner](https://luckman.github.io/wl-build-order-planner/).
+[Open the legacy planner](https://luckman.github.io/wl-build-order-planner-legacy/)
+or [open the current planner](https://luckman.github.io/wl-build-order-planner/).
+
+This branch preserves the old economy for Light and Dark. It is mostly frozen: only super urgent
+bug fixes are expected. Publication is a separate, explicit step; the link becomes available after
+the repository and GitHub Pages are configured. See the [legacy guide](docs/LEGACY_ECONOMY.md)
+for publication commands, browser-save compatibility, old share links, urgent fixes and manual retirement.
 
 ## Features
 
