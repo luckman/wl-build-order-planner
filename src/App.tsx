@@ -24,6 +24,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd"
 import { type parseBuildOrder } from "./game/buildOrderFile"
 import BuildOrderFiles from "./BuildOrderFiles"
+import UsefulLinks from "./UsefulLinks"
+import useSitePage from "./useSitePage"
 import ScrollDialog from "./ScrollDialog"
 import UpgradeCards from "./UpgradeCards"
 import EventDropdown from "./EventDropdown"
@@ -227,6 +229,7 @@ function createTimelineLanes(plan: ScheduledAction[]): TimelineLane[] {
 }
 
 export default function App() {
+    const { page, pageHref, navigate } = useSitePage()
     const [factionId, setFactionId] = useState<FactionId>(loadActiveFaction)
     useEffect(() => saveActiveFaction(factionId), [factionId])
     const [scrollDialogOpen, setScrollDialogOpen] = useState<ScrollId | null>(null)
@@ -371,7 +374,8 @@ export default function App() {
     const economy = useMemo(() => economyFromProfile(gameProfile, opening), [gameProfile, opening])
     const openingSlider = useRef<HTMLInputElement>(null)
     useLayoutEffect(() => {
-        const slider = openingSlider.current!
+        const slider = openingSlider.current
+        if (!slider) return
         slider.value = String(economy.goldWorkers)
         const commitAllocation = () => {
             const value = slider.valueAsNumber
@@ -382,7 +386,7 @@ export default function App() {
         // event commits on pointer release and on each keyboard adjustment.
         slider.addEventListener("change", commitAllocation)
         return () => slider.removeEventListener("change", commitAllocation)
-    }, [economy.goldWorkers, setOpeningGoldWorkers])
+    }, [economy.goldWorkers, setOpeningGoldWorkers, page])
     const { baseFoodLimit } = gameProfile.player
     const { foodPerFarm } = economy
     const faction = factions[factionId]
@@ -619,9 +623,10 @@ export default function App() {
                         <span className="brand-title-mobile">WL Planner</span>
                     </strong>
                 </div>
-                <nav>
-                    <button className="active">Planner</button>
-                    <BuildOrderFiles faction={factionId} profile={gameProfile} plan={plan} opening={opening} onImport={applyImport} onSelectTemplate={applyTemplate} />
+                <nav aria-label="Main navigation">
+                    <a href={pageHref("planner")} onClick={navigate} aria-current={page === "planner" ? "page" : undefined}>Planner</a>
+                    <a href={pageHref("useful-links")} onClick={navigate} aria-current={page === "useful-links" ? "page" : undefined}>Useful links</a>
+                    <BuildOrderFiles hidden={page !== "planner"} faction={factionId} profile={gameProfile} plan={plan} opening={opening} onImport={applyImport} onSelectTemplate={applyTemplate} />
                 </nav>
             </header>
             <Notification notice={draftNotice} onDismiss={dismissDraftNotice} />
@@ -629,7 +634,8 @@ export default function App() {
             <div className="build-order-update-error">
                 <Notification notice={updateError ? { text: updateError, kind: "error" } : null} onDismiss={dismissUpdateError} />
             </div>
-            <main>
+            {page === "useful-links" && <main><UsefulLinks /></main>}
+            {page === "planner" && <main>
                 <div className="workspace">
                     <section className="title-row">
                         <div className="factions">
@@ -1157,7 +1163,7 @@ export default function App() {
                             setScrollDialogOpen(null); setDependencyError(null); setHoverTime(null)
                         })
                     }} />}
-            </main>
+            </main>}
             <footer className="site-footer">
                 Please report any bugs or issues on{" "}
                 <a href="https://github.com/luckman/wl-build-order-planner/issues" target="_blank" rel="noopener noreferrer">
