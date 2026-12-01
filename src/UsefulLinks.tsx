@@ -9,7 +9,7 @@ export default function UsefulLinks() {
             </li>
             <li>
                 <a href="https://mrbotk.github.io/war-legends-guide/" target="_blank" rel="noopener noreferrer" aria-label="Unofficial upgrades guide (opens in a new tab)">Unofficial upgrades guide ↗</a>
-                <p>Community-made guide to War Legends upgrades.</p>
+                <p>Community-made guide to War Legends upgrades, gear and unit stats.</p>
             </li>
         </ul>
     </section>

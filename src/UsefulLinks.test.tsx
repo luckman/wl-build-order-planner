@@ -17,7 +17,7 @@ test("Useful links has the agreed content and external destinations on direct en
     expect(screen.getByText("These links lead to third-party websites. The War Legends Build Order Planner does not own or control these websites and is not responsible for their content.")).toBeTruthy()
     const links = [
         ["Official War Legends website", "https://warlegendsrts.com/", "Official website for War Legends."],
-        ["Unofficial upgrades guide", "https://mrbotk.github.io/war-legends-guide/", "Community-made guide to War Legends upgrades."],
+        ["Unofficial upgrades guide", "https://mrbotk.github.io/war-legends-guide/", "Community-made guide to War Legends upgrades, gear and unit stats."],
     ]
     for (const [title, href, description] of links) {
         const link = screen.getByRole("link", { name: `${title} (opens in a new tab)` })
