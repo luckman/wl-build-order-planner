@@ -3,6 +3,13 @@ import { createShareableLink } from "../src/game/shareableLink"
 import { initialGameProfile } from "../src/game/gameProfile"
 
 test("bookmarks, refresh and keyboard navigation work under a deployment subdirectory", async ({ page }) => {
+    // The test server mounts build/ at root. Model a static host mounting the
+    // same files at /planner/, without changing the address seen by the app.
+    await page.route("http://localhost:2987/planner/**", async route => {
+        const url = new URL(route.request().url())
+        url.pathname = url.pathname.replace(/^\/planner\//, "/")
+        await route.fulfill({ response: await route.fetch({ url: url.href }) })
+    })
     await page.goto("http://localhost:2987/planner/?page=useful-links")
     await expect(page.getByRole("heading", { name: "Useful links" })).toBeVisible()
     await page.reload()
