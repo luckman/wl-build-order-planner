@@ -20,7 +20,8 @@ test("Useful links has the agreed content and external destinations on direct en
         ["Unofficial upgrades guide", "https://mrbotk.github.io/war-legends-guide/", "Community-made guide to War Legends upgrades."],
     ]
     for (const [title, href, description] of links) {
-        const link = screen.getByRole("link", { name: `${title} ↗ (opens in a new tab)` })
+        const link = screen.getByRole("link", { name: `${title} (opens in a new tab)` })
+        expect(link.textContent).toBe(`${title} ↗`)
         expect(link.getAttribute("href")).toBe(href)
         expect(link.getAttribute("target")).toBe("_blank")
         expect(link.getAttribute("rel")).toBe("noopener noreferrer")

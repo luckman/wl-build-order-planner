@@ -2,6 +2,32 @@ import { expect, test } from "@playwright/test"
 import { createShareableLink } from "../src/game/shareableLink"
 import { initialGameProfile } from "../src/game/gameProfile"
 
+test("page navigation stays in place and resource labels omit visible new-tab notices", async ({ page }) => {
+    await page.goto("http://localhost:2987/?page=useful-links")
+    for (const width of [1440, 1024, 700, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 })
+        const planner = page.getByRole("link", { name: "Planner", exact: true })
+        const useful = page.getByRole("link", { name: "Useful links", exact: true })
+        const positions = [await planner.boundingBox(), await useful.boundingBox()]
+        const header = await page.getByRole("banner").boundingBox()
+        await planner.click()
+        await expect(page.getByText("Share / Import", { exact: true })).toBeVisible()
+        expect([await planner.boundingBox(), await useful.boundingBox()]).toEqual(positions)
+        expect(await page.getByRole("banner").boundingBox()).toEqual(header)
+        await useful.click()
+        await expect(page.getByText("Share / Import", { exact: true })).toBeHidden()
+        expect([await planner.boundingBox(), await useful.boundingBox()]).toEqual(positions)
+        expect(await page.getByRole("banner").boundingBox()).toEqual(header)
+        for (const title of ["Official War Legends website", "Unofficial upgrades guide"]) {
+            const link = page.getByRole("link", { name: `${title} (opens in a new tab)`, exact: true })
+            await expect(link).toHaveText(`${title} ↗`)
+            await expect(link).toHaveAttribute("target", "_blank")
+            await expect(link).toHaveAttribute("rel", "noopener noreferrer")
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    }
+})
+
 test("bookmarks, refresh and keyboard navigation work under a deployment subdirectory", async ({ page }) => {
     // The test server mounts build/ at root. Model a static host mounting the
     // same files at /planner/, without changing the address seen by the app.
